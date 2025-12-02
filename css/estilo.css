@@ -1,0 +1,323 @@
+:root {
+    --color-rojo-navidad: #C0392B;
+    --color-verde-navidad: #27AE60;
+    --color-dorado-navidad: #F1C40F;
+    --color-fondo-suave: #F5F5F5;
+    --color-texto: #333;
+    --color-gris-claro: #ECF0F1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--color-fondo-suave);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-rojo-navidad);
+}
+
+h1, h2, h3 {
+    margin-bottom: 0.8em;
+    color: var(--color-verde-navidad);
+}
+
+header {
+    background-color: var(--color-rojo-navidad);
+    color: white;
+    padding: 1.5em 0;
+    text-align: center;
+    border-bottom: 5px solid var(--color-dorado-navidad);
+}
+
+header h1 {
+    color: white;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.navbar {
+    background-color: var(--color-verde-navidad);
+    padding: 1em 0;
+}
+
+.navbar ul {
+    list-style: none;
+    text-align: center;
+}
+
+.navbar ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+.navbar ul li a {
+    color: white;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    background-color: var(--color-rojo-navidad);
+    box-shadow: 0 0 10px var(--color-dorado-navidad);
+}
+
+main {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+#contenido-principal, #formulario-seccion, #catalogo {
+    flex: 3;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+aside {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--color-gris-claro);
+    border: 2px dashed var(--color-dorado-navidad);
+    border-radius: 8px;
+    text-align: center;
+}
+
+aside h3 {
+    color: var(--color-rojo-navidad);
+    border-bottom: 1px solid var(--color-dorado-navidad);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#carrusel {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+    margin-bottom: 20px;
+    border: 5px solid var(--color-dorado-navidad);
+    border-radius: 8px;
+}
+
+.carrusel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+/* El JavaScript maneja la visibilidad, no necesitas first-child */
+
+.carrusel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carrusel-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(39, 174, 96, 0.8);
+    color: white;
+    padding: 10px 20px;
+    font-weight: bold;
+    width: 100%;
+    text-align: center;
+}
+
+.frase-navidena {
+    font-style: italic;
+    padding: 10px;
+    background-color: rgba(192, 57, 43, 0.1);
+    border-left: 5px solid var(--color-rojo-navidad);
+    margin: 15px 0;
+}
+
+#seccion-info ul {
+    list-style: disc inside;
+    margin-left: 20px;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid var(--color-gris-claro);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--color-dorado-navidad);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 1.2em;
+    color: var(--color-rojo-navidad);
+    margin-bottom: 5px;
+}
+
+.card .precio {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--color-verde-navidad);
+    margin: 10px 0;
+}
+
+.btn-accion {
+    background-color: var(--color-dorado-navidad);
+    color: var(--color-texto);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-accion:hover {
+    background-color: #F39C12;
+    transform: scale(1.05);
+}
+
+#contacto-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--color-rojo-navidad);
+}
+
+#contacto-form input[type="text"],
+#contacto-form input[type="email"],
+#contacto-form input[type="tel"],
+#contacto-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid var(--color-gris-claro);
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+#btn-enviar {
+    margin-top: 20px;
+    background-color: var(--color-verde-navidad);
+    color: white;
+    font-size: 1.1em;
+    width: 100%;
+    padding: 12px;
+}
+
+#btn-enviar:hover {
+    background-color: #2ECC71;
+}
+
+.contacto-aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+.contacto-aside li {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dotted var(--color-rojo-navidad);
+}
+
+footer {
+    background-color: var(--color-texto);
+    color: white;
+    text-align: center;
+    padding: 1.5em 0;
+    margin-top: 30px;
+    border-top: 5px solid var(--color-dorado-navidad);
+}
+
+footer div a {
+    color: white;
+    font-size: 1.5em;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+footer div a:hover {
+    color: var(--color-rojo-navidad);
+}
+
+@media (max-width: 992px) {
+    main {
+        flex-direction: column;
+    }
+
+    aside {
+        order: -1;
+    }
+
+    .grid-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .navbar ul li {
+        display: block;
+        margin: 5px 0;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    .grid-productos {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        margin: 10px 0;
+    }
+}
